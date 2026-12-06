@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AğGözcü · IoT Güvenlik Analizi ve Anomali Tespiti</title>
+  <meta name="description" content="AğGözcü; ev ve küçük ofis ağlarındaki IoT cihazlarını tanıyan, güvenlik zafiyetlerini ve davranış sapmalarını tespit eden, bulguları sade Türkçeyle açıklayan yerel bir masaüstü uygulamasıdır. TOBB ETÜ BİL/YAP 495 bitirme projesi.">
+  <meta property="og:title" content="AğGözcü · IoT Güvenlik Analizi ve Anomali Tespiti">
+  <meta property="og:description" content="Ev ve küçük ofis ağlarındaki IoT cihazları için açıklanabilir güvenlik analizi. TOBB ETÜ bitirme projesi.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/veri-akisi.png">
+  <meta name="theme-color" content="#060a13">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- İkon seti (Lucide tarzı, 24×24, 2px çizgi) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#ust" aria-label="AğGözcü ana sayfa">
+        <img src="assets/img/logo.svg" alt="" width="32" height="32">
+        <span>AğGözcü</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" aria-label="Ana menü">
+        <a href="#problem">Problem</a>
+        <a href="#cozum">Çözüm</a>
+        <a href="#mimari">Mimari</a>
+        <a href="#raporlar">Raporlar</a>
+        <a href="#ekip">Ekip</a>
+        <a href="#kod" class="nav-cta">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <!-- ================= GİRİŞ ================= -->
+    <section class="hero" id="ust">
+      <div class="glow glow-a" aria-hidden="true"></div>
+      <div class="glow glow-b" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="pill"><span class="pulse" aria-hidden="true"></span>TOBB ETÜ · BİL/YAP 495 · 2026–2027 Güz</p>
+          <h1>Ağınızdaki her cihazı görün, riskleri <span class="grad">anlayın</span>.</h1>
+          <p class="lead">AğGözcü; ev ve küçük ofis ağlarındaki IoT cihazlarını tanıyan, güvenlik zafiyetlerini ve davranış sapmalarını tespit eden ve bulguları sade Türkçeyle, somut çözüm adımlarıyla açıklayan yerel bir masaüstü uygulamasıdır.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cozum">Projeyi keşfedin <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#raporlar"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Raporlar</a>
+          </div>
+        </div>
+
+        <figure class="mockup reveal" aria-label="AğGözcü uyarı ekranı taslağı">
+          <div class="win">
+            <div class="win-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="win-title">AğGözcü — Uyarılar</span>
+              <span class="win-status"><span class="pulse pulse-sm" aria-hidden="true"></span>İzleniyor</span>
+            </div>
+            <div class="win-body">
+              <aside class="win-side" aria-hidden="true">
+                <span class="ws-item">Cihazlar <b>14</b></span>
+                <span class="ws-item active">Uyarılar <b>1</b></span>
+                <span class="ws-item">Ağ haritası</span>
+                <span class="ws-item">Raporlar</span>
+              </aside>
+              <div class="win-main">
+                <div class="alert">
+                  <div class="alert-head">
+                    <span class="badge badge-high"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-alert"/></svg>Yüksek risk</span>
+                    <span class="alert-device">Salon Kamerası <code>192.168.1.23</code></span>
+                  </div>
+                  <dl class="alert-qa">
+                    <dt>Ne oldu?</dt>
+                    <dd>Kamera son 10 dakikada daha önce hiç iletişim kurmadığı 47 farklı IP adresine Telnet (port 23) bağlantısı denedi.</dd>
+                    <dt>Ne anlama geliyor?</dt>
+                    <dd>Bu örüntü, cihazın zararlı bir yazılım tarafından ele geçirildiğine işaret ediyor (Mirai benzeri davranış).</dd>
+                    <dt>Ne yapmalısınız?</dt>
+                    <dd>
+                      <ol>
+                        <li>Kamerayı yeniden başlatın.</li>
+                        <li>Varsayılan parolayı değiştirin.</li>
+                        <li>Yazılım güncellemesini yükleyin.</li>
+                      </ol>
+                    </dd>
+                  </dl>
+                  <div class="evidence">
+                    <span>bağlantı ×40</span><span>port 23</span><span>9 yeni ülke</span><span>M2: Telnet açık</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Temsilî arayüz taslağı: Proje Önerisi’ndeki örnek açıklama biçimi</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <ul class="stats reveal" aria-label="Öne çıkanlar">
+          <li><strong>4</strong><span>analiz modülü</span></li>
+          <li><strong>≤ 30 sn</strong><span>hedef uyarı süresi</span></li>
+          <li><strong>0</strong><span>ek donanım</span></li>
+          <li><strong>%100</strong><span>yerel işleme</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PROBLEM ================= -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">01 — Problem</p>
+          <h2>Ev ağları IoT cihazlarıyla doldu, ama onları izleyen kimse yok.</h2>
+        </header>
+        <div class="bento">
+          <article class="tile tile-hero reveal">
+            <p class="tile-label"><span class="tile-icon tile-icon-danger"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><span>2016 · Mirai botnet</span></p>
+            <h3>Yüz binlerce cihaz, sahipleri fark etmeden ele geçirildi.</h3>
+            <p>Güvenlik kameraları, akıllı prizler ve televizyonlar çoğunlukla varsayılan parolalarla gelir, nadiren güncellenir ve Telnet, UPnP ya da şifresiz yönetim panelleri gibi gereksiz servisleri açık tutar. Mirai, bu zafiyetleri kullanarak tarihin en büyük DDoS saldırılarını gerçekleştirdi. Kurumsal ağlarda bu riskleri güvenlik ekipleri izler; ev ve küçük ofislerde ise ne uzman ne de uygun bir araç vardır.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <h3>Görünürlük eksikliği</h3>
+            <p>Modem arayüzleri yalnızca IP ve MAC adreslerini listeler; hangi cihazın ne olduğu ve kiminle konuştuğu görülemez.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+            <h3>Uzman odaklı araçlar</h3>
+            <p>Nmap, Wireshark ve Zeek güçlüdür; ancak komut satırı, protokol bilgisi ve log yorumlama becerisi gerektirir.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span>
+            <h3>Pahalı, kapalı ürünler</h3>
+            <p>Ticari çözümler özel donanım ister, kapalı kutu çalışır ve uyarının gerekçesini sınırlı ölçüde açıklar.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            <h3>Kullanıcıdan kopuk modeller</h3>
+            <p>Akademik saldırı tespit modelleri bir skor ya da etiket üretir; son kullanıcıya ne yapacağını söylemez.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÇÖZÜM ================= -->
+    <section class="section section-alt" id="cozum">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">02 — Çözüm</p>
+          <h2>Gözlemle → Profille → Değerlendir → Açıkla</h2>
+          <p>AğGözcü, Windows 10/11 veya Ubuntu 22.04+ bilgisayarda çalışır. Ağdaki cihazları keşfeder, trafiklerini gözlemler, her cihaz için normal davranış profili çıkarır ve bulguları risk seviyesi, gerekçe ve çözüm adımlarıyla sunar. Paket içerikleri saklanmaz; yalnızca başlık ve meta veriler işlenir.</p>
+        </header>
+
+        <ol class="pipeline reveal" aria-label="AğGözcü boru hattı">
+          <li><span class="step">01</span><strong>Gözlemle</strong><span>ARP, DHCP, mDNS ve SSDP ile keşif; akış özetleri</span></li>
+          <li><span class="step">02</span><strong>Profille</strong><span>Cihaz başına kimlik ve normal davranış profili</span></li>
+          <li><span class="step">03</span><strong>Değerlendir</strong><span>Zafiyet kontrolleri ve anomali modelleri</span></li>
+          <li><span class="step">04</span><strong>Açıkla</strong><span>Türkçe teşhis, risk seviyesi ve çözüm adımları</span></li>
+        </ol>
+
+        <div class="modules">
+          <article class="module reveal">
+            <div class="module-top">
+              <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-network"/></svg></span>
+              <span class="module-tag">M1</span>
+            </div>
+            <h3>Ağ keşfi ve cihaz envanteri</h3>
+            <p>Aktif ARP taraması, pasif DHCP/mDNS/SSDP dinleme ve Nmap ile servis tespiti. Üretici, MAC adresinin OUI kaydından; cihaz türü (kamera, priz, TV…) Random Forest sınıflandırıcısıyla belirlenir.</p>
+          </article>
+          <article class="module reveal">
+            <div class="module-top">
+              <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <span class="module-tag">M2</span>
+            </div>
+            <h3>Güvenlik analizi</h3>
+            <p>Telnet, FTP, şifresiz RTSP/HTTP/MQTT gibi riskli servisler, UPnP yönlendirmeleri, eski TLS sürümleri ve NVD üzerinden CVE eşleştirmesi. Her kontrol bir OWASP IoT Top 10 kategorisine bağlanır.</p>
+          </article>
+          <article class="module reveal">
+            <div class="module-top">
+              <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></span>
+              <span class="module-tag">M3</span>
+            </div>
+            <h3>Davranışsal anomali tespiti</h3>
+            <p>60 saniyelik pencerelerden çıkarılan özniteliklerle cihaz başına normal profil öğrenilir. EWMA temel çizgisi, Isolation Forest ve otokodlayıcı skorları birleştirilerek sapmalar bulunur.</p>
+          </article>
+          <article class="module reveal">
+            <div class="module-top">
+              <span class="tile-icon"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
+              <span class="module-tag">M4</span>
+            </div>
+            <h3>Akıllı teşhis ve açıklama</h3>
+            <p>Bulgular ilişkilendirilip bileşik teşhis üretilir; SHAP ile nedenler belirlenir. Yerel çalışan bir dil modeli (RAG) her uyarıyı “Ne oldu, ne anlama geliyor, ne yapmalısınız” yapısında açıklar.</p>
+          </article>
+        </div>
+
+        <div class="split">
+          <div class="reveal">
+            <h3 class="sub">Çalışma modları</h3>
+            <ul class="modes">
+              <li><span class="mode-name">Keşif</span><span>Trafiğe müdahale edilmez; envanter ve güvenlik analizi tam çalışır.</span></li>
+              <li><span class="mode-name">İzleme</span><span>Kullanıcının onayıyla, seçtiği cihazlar için ARP yönlendirme; anomali tespiti bu modda çalışır.</span></li>
+              <li><span class="mode-name">Etkin nokta</span><span>Bilgisayarın Wi-Fi paylaşımı açılır; IoT cihazlarının trafiği doğal olarak bilgisayardan geçer.</span></li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3 class="sub">Teknolojiler</h3>
+            <dl class="stack">
+              <div><dt>Ağ</dt><dd><span>Scapy</span><span>NFStream</span><span>Nmap</span></dd></div>
+              <div><dt>Makine öğrenmesi</dt><dd><span>scikit-learn</span><span>PyTorch</span><span>SHAP</span></dd></div>
+              <div><dt>Açıklama</dt><dd><span>Ollama</span><span>FAISS</span><span>YAML bilgi tabanı</span></dd></div>
+              <div><dt>Arka uç ve veri</dt><dd><span>Python 3.12</span><span>FastAPI</span><span>SQLite</span><span>DuckDB</span></dd></div>
+              <div><dt>Arayüz</dt><dd><span>Next.js</span><span>Tailwind CSS</span><span>Electron</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MİMARİ ================= -->
+    <section class="section" id="mimari">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">03 — Mimari</p>
+          <h2>Olay güdümlü, modüler ve tamamen yerel</h2>
+          <p>Modüller süreç içi bir olay veriyolu üzerinden haberleşir. Arayüz normal kullanıcı yetkisinde çalışırken yalnızca paket yakalama servisi yükseltilmiş yetki alır. Yerel API yalnızca 127.0.0.1 üzerinden erişilebilir; dış servisler (CVE, OUI, tehdit istihbaratı) yalnızca ürün ve sürüm verisi için kullanılır.</p>
+        </header>
+
+        <div class="arch reveal">
+          <div class="tabs" role="tablist" aria-label="Mimari diyagramlar">
+            <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button">Veri akışı</button>
+            <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button">Bileşenler</button>
+            <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">Dağıtım</button>
+          </div>
+
+          <figure class="diagram" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <a href="assets/img/veri-akisi.png" target="_blank" rel="noopener" aria-label="Veri akışı diyagramını tam boyutta aç">
+              <img src="assets/img/veri-akisi.png" alt="AğGözcü veri akışı: yetkilendirilmiş ağdan gelen trafik yakalama ve keşif katmanına, oradan M1 keşif, M2 güvenlik ve M3 anomali modüllerine, bulgular M4 teşhis modülüne ve sonuçlar masaüstü arayüze ile SQLite/DuckDB veritabanına akar." loading="lazy" width="2200" height="360">
+              <span class="zoom"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-expand"/></svg>Tam boyut</span>
+            </a>
+            <figcaption><strong>Şekil 1.</strong> Genel veri akışı ve olay adları</figcaption>
+          </figure>
+          <figure class="diagram" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+            <a href="assets/img/bilesen-diyagrami.png" target="_blank" rel="noopener" aria-label="Bileşen diyagramını tam boyutta aç">
+              <img src="assets/img/bilesen-diyagrami.png" alt="UML bileşen diyagramı: Electron masaüstü kabuğu, Python analiz çekirdeği (yerel API, olay veriyolu, M1–M4 analiz modülleri, bilgi tabanı, veri katmanı, rapor üretici) ve yükseltilmiş yetkili yakalama servisi." loading="lazy" width="2400" height="749">
+              <span class="zoom"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-expand"/></svg>Tam boyut</span>
+            </a>
+            <figcaption><strong>Şekil 2.</strong> UML bileşen diyagramı: alt sistemler ve arayüzler</figcaption>
+          </figure>
+          <figure class="diagram" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+            <a href="assets/img/dagitim-diyagrami.png" target="_blank" rel="noopener" aria-label="Dağıtım diyagramını tam boyutta aç">
+              <img src="assets/img/dagitim-diyagrami.png" alt="UML dağıtım diyagramı: kullanıcı bilgisayarında normal yetkili kullanıcı oturumu ve yükseltilmiş yakalama servisi; yetkilendirilmiş ağdaki router, IoT cihazları ve istemciler; internet tarafında NVD ve proje sürüm sayfası." loading="lazy" width="2200" height="1131">
+              <span class="zoom"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-expand"/></svg>Tam boyut</span>
+            </a>
+            <figcaption><strong>Şekil 3.</strong> UML dağıtım diyagramı: düğümler ve iletişim yolları</figcaption>
+          </figure>
+        </div>
+
+        <ul class="principles">
+          <li class="reveal"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Gizlilik öncelikli</strong><span>Paket içeriği saklanmaz; yalnızca son 15 dakikalık meta veri kanıt olarak tutulur.</span></div></li>
+          <li class="reveal"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg><div><strong>Ek donanım yok</strong><span>4 çekirdek ve 8 GB RAM’li sıradan bir bilgisayarda çalışır.</span></div></li>
+          <li class="reveal"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Zarar vermez</strong><span>Yalnızca tespit eder ve öneri sunar; hata halinde ağ ayarlarını otomatik geri alır.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= BAŞARI ÖLÇÜTLERİ ================= -->
+    <section class="section section-alt" id="olcutler">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">04 — Başarı ölçütleri</p>
+          <h2>Başarıyı yalnızca doğrulukla değil, kullanıcıyla ölçüyoruz</h2>
+        </header>
+        <div class="metrics">
+          <article class="metric reveal"><p class="metric-id">K1 · Cihaz keşfi</p><p class="metric-val">≥ %95</p><p>IP/MAC doğru tespit; tam tarama ≤ 60 sn, üretici/tür doğru etiketleme ≥ %85.</p></article>
+          <article class="metric reveal"><p class="metric-id">K2 · Anomali tespiti</p><p class="metric-val">F1 ≥ 0,90</p><p>Veri setlerinde yanlış pozitif ≤ %5; test ağında senaryo tespit oranı ≥ %90.</p></article>
+          <article class="metric reveal"><p class="metric-id">K3 · Zafiyet tespiti</p><p class="metric-val">≥ 9/10</p><p>Test ağına bilinçli yerleştirilen zafiyetlerden en az dokuzu, en fazla bir yanlış pozitifle.</p></article>
+          <article class="metric reveal"><p class="metric-id">K4 · Bildirim gecikmesi</p><p class="metric-val">≤ 30 sn</p><p>Medyan; ortalama CPU ≤ %20, RAM ≤ 1,5 GB ve izleme modunda ek gecikme ≤ 5 ms.</p></article>
+          <article class="metric reveal"><p class="metric-id">K5 · Anlaşılabilirlik</p><p class="metric-val">SUS ≥ 70</p><p>Teknik geçmişi olmayan ≥ 12 katılımcıda doğru yorum ve doğru eylem seçimi ≥ %80.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RAPORLAR ================= -->
+    <section class="section" id="raporlar">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">05 — Raporlar</p>
+          <h2>Proje raporları</h2>
+          <p>Tüm raporlar bu sitede barındırılır ve herhangi bir izin istemeden doğrudan indirilebilir.</p>
+        </header>
+        <ol class="reports">
+          <li class="report reveal">
+            <span class="report-icon"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div class="report-meta">
+              <time datetime="2026-11-01">01.11.2026</time>
+              <h3>Proje Önerisi</h3>
+              <p>Problem tanımı, literatür, çözüm yaklaşımı, mimari taslağı, çalışma planı ve riskler.</p>
+            </div>
+            <div class="report-links">
+              <a class="file file-pdf" href="raporlar/AgGozcu_Proje_Onerisi.pdf" target="_blank" rel="noopener"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>PDF <small>1,2 MB</small></a>
+            </div>
+          </li>
+          <li class="report reveal">
+            <span class="report-icon"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div class="report-meta">
+              <time datetime="2026-11-08">08.11.2026</time>
+              <h3>Proje Spesifikasyon Raporu</h3>
+              <p>Gereksinimler, kısıtlar, standartlar ve ölçülebilir başarı ölçütleri.</p>
+            </div>
+            <div class="report-links">
+              <a class="file file-pdf" href="raporlar/AgGozcu_Spesifikasyon_Raporu.pdf" target="_blank" rel="noopener"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>PDF <small>342 KB</small></a>
+            </div>
+          </li>
+          <li class="report reveal">
+            <span class="report-icon"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div class="report-meta">
+              <time datetime="2026-11-22">22.11.2026</time>
+              <h3>Analiz Raporu</h3>
+              <p>Fonksiyonel gereksinimler, senaryolar, kullanım durumları, sınıf ve dinamik modeller.</p>
+            </div>
+            <div class="report-links">
+              <a class="file file-pdf" href="raporlar/AgGozcu_Analiz_Raporu.pdf" target="_blank" rel="noopener"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>PDF <small>1,5 MB</small></a>
+            </div>
+          </li>
+          <li class="report reveal">
+            <span class="report-icon"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div class="report-meta">
+              <time datetime="2026-11-29">29.11.2026</time>
+              <h3>Proje Kısıt ve Etkiler Dokümanı (PKE-Plan)</h3>
+              <p>Kullanılan standartlar, gerçekçi kısıtlar ve projenin etkileri.</p>
+            </div>
+            <div class="report-links">
+              <a class="file file-pdf" href="raporlar/AgGozcu_PKE_Plan.pdf" target="_blank" rel="noopener"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>PDF <small>143 KB</small></a>
+              <a class="file file-docx" href="raporlar/AgGozcu_PKE_Plan.docx" download><svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>DOCX <small>62 KB</small></a>
+            </div>
+          </li>
+          <li class="report reveal">
+            <span class="report-icon"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div class="report-meta">
+              <time datetime="2026-12-06">06.12.2026</time>
+              <h3>Yüksek Seviye Tasarım Raporu</h3>
+              <p>Alt sistem ayrıştırması, dağıtım, kalıcı veri yönetimi, güvenlik ve sınır koşulları.</p>
+            </div>
+            <div class="report-links">
+              <a class="file file-pdf" href="raporlar/AgGozcu_HLD_Raporu.pdf" target="_blank" rel="noopener"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>PDF <small>2,0 MB</small></a>
+              <a class="file file-docx" href="raporlar/AgGozcu_HLD_Raporu.docx" download><svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg>DOCX <small>1,8 MB</small></a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= EKİP ================= -->
+    <section class="section section-alt" id="ekip">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">06 — Ekip</p>
+          <h2>Takım</h2>
+          <p>TOBB Ekonomi ve Teknoloji Üniversitesi Bilgisayar ve Yapay Zekâ Mühendisliği öğrencileri. Her modülün bir birincil sorumlusu ve bir destek üyesi vardır.</p>
+        </header>
+        <div class="team">
+          <article class="member reveal">
+            <div class="avatar" aria-hidden="true">HS</div>
+            <h3>Hasan Yiğit Sarı</h3>
+            <p class="role">Ağ ve veri toplama</p>
+            <p class="bio">Paket yakalama katmanı, çalışma modları, NFStream boru hattı ve M1 cihaz türü sınıflandırıcısından sorumlu; test ağının kurulumunu yürütüyor.</p>
+            <ul class="member-tags" aria-label="Sorumlu olduğu alanlar"><li>Yakalama</li><li>M1</li></ul>
+          </article>
+          <article class="member reveal">
+            <div class="avatar" aria-hidden="true">AÇ</div>
+            <h3>Ali Osman Çıtak</h3>
+            <p class="role">Güvenlik analizi</p>
+            <p class="bio">M2 güvenlik kontrolleri, NVD/CVE ve tehdit istihbaratı entegrasyonu, zafiyetli test cihazları ve saldırı senaryosu betiklerinden sorumlu.</p>
+            <ul class="member-tags" aria-label="Sorumlu olduğu alanlar"><li>M2</li><li>K3</li></ul>
+          </article>
+          <article class="member reveal">
+            <div class="avatar" aria-hidden="true">DB</div>
+            <h3>Deren Berk</h3>
+            <p class="role">Makine öğrenmesi</p>
+            <p class="bio">Öznitelik çıkarımı, M3 anomali modelleri (EWMA, Isolation Forest, otokodlayıcı), veri seti deneyleri ve eşik kalibrasyonundan sorumlu.</p>
+            <ul class="member-tags" aria-label="Sorumlu olduğu alanlar"><li>M3</li><li>K2</li></ul>
+          </article>
+          <article class="member reveal">
+            <div class="avatar" aria-hidden="true">EU</div>
+            <h3>Emre Kaan Uzunöz</h3>
+            <p class="role">Akıllı teşhis ve kullanıcı deneyimi</p>
+            <p class="bio">M4 bilgi tabanı ve ilişkilendirme kuralları, SHAP açıklamaları, yerel dil modeli (RAG) entegrasyonu ve kullanıcı testlerinden sorumlu.</p>
+            <ul class="member-tags" aria-label="Sorumlu olduğu alanlar"><li>M4</li><li>K5</li></ul>
+          </article>
+          <article class="member reveal">
+            <div class="avatar" aria-hidden="true">HÇ</div>
+            <h3>Hazar Çorak</h3>
+            <p class="role">Mimari ve entegrasyon · Koordinatör</p>
+            <p class="bio">Yerel FastAPI servisi ve olay veriyolu, veritabanı şeması, Electron + Next.js arayüz, kurulum paketleri ve sürekli entegrasyondan sorumlu.</p>
+            <ul class="member-tags" aria-label="Sorumlu olduğu alanlar"><li>API</li><li>Arayüz</li><li>K4</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KAYNAK KOD ================= -->
+    <section class="section" id="kod">
+      <div class="wrap">
+        <article class="code-card reveal">
+          <span class="code-icon"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></span>
+          <div class="code-text">
+            <p class="kicker">07 — Kaynak kod</p>
+            <h2>GitHub deposu</h2>
+            <p>Kaynak kod, kullanıcı kılavuzu, OpenAPI dokümantasyonu ve kurulum paketleri MIT lisansıyla GitHub’da yayımlanacaktır. Depo bağlantısı geliştirme sürecinde bu bölüme eklenecektir.</p>
+          </div>
+          <span class="soon"><span class="pulse pulse-sm" aria-hidden="true"></span>Yakında</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="brand">
+        <img src="assets/img/logo.svg" alt="" width="28" height="28">
+        <span>AğGözcü</span>
+      </div>
+      <p>TOBB Ekonomi ve Teknoloji Üniversitesi · Bilgisayar / Yapay Zekâ Mühendisliği<br>BİL/YAP 495 Bitirme Projesi · 2026–2027 Güz Dönemi</p>
+      <a href="#ust" class="to-top">Başa dön ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
