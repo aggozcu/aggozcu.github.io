@@ -1,6 +1,9 @@
 # AğGözcü: Proje Web Sitesi
 
-TOBB ETÜ BİL/YAP 495 bitirme projesi AğGözcü'nün tanıtım sitesi. Saf HTML/CSS ile yazıldı; derleme adımı gerekmez.
+TOBB ETÜ BİL/YAP 495 bitirme projesi AğGözcü'nün tanıtım sitesi.
+
+**Canlı site:** https://aggozcu.github.io/
+ Saf HTML/CSS ile yazıldı; derleme adımı gerekmez.
 
 ```
 index.html            Tek sayfalık site
@@ -37,5 +40,5 @@ Ardından http://localhost:8495 adresini açın.
 
 ## GitHub Pages ile yayınlama
 
-Depo ayarlarında **Settings → Pages → Deploy from a branch → main / (root)** seçin.
-Site birkaç dakika içinde `https://<kullanıcı-adı>.github.io/<depo-adı>/` adresinde HTTPS ile yayına girer.
+Site bu depodan (`aggozcu/aggozcu.github.io`, `main` dalı, kök klasör) yayınlanır.
+`main` dalına yüklenen her değişiklik 1–2 dakika içinde https://aggozcu.github.io/ adresine yansır.
